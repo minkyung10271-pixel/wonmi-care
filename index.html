@@ -251,8 +251,8 @@ $('f').addEventListener('submit',e=>e.preventDefault());
 draw();
 // 구글폼 주소. 비어 있으면 준비 중 안내가 나옵니다
 const FORMS={
-  care:'',
-  staff:''
+  care:'https://docs.google.com/forms/d/e/1FAIpQLSfZGeFk2dQIb11pDVhPkqqL-WqJinSzYQ5gUMXbcgZ5yrYExw/viewform',
+  staff:'https://docs.google.com/forms/d/e/1FAIpQLSfsqUncsg9rIGh-xIVvST848iHq0-w80rTkXoJ6EbnXv40q5A/viewform'
 };
 document.querySelectorAll('[data-form]').forEach(a=>{
   const url=FORMS[a.dataset.form];
