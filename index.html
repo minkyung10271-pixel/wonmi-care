@@ -35,16 +35,40 @@ nav{align-items:center}
 nav .cta{background:var(--deep);color:#fff;border-radius:9px;padding:9px 18px}
 nav .cta:hover{background:var(--blue);text-decoration:none!important}
 nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-@media(max-width:760px){nav a:not(:last-child){display:none}}
-.hero{background:var(--deep);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,20px) clamp(56px,6vw,88px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
-h1{font-size:clamp(36px,5.1vw,60px);line-height:1.16;font-weight:700;letter-spacing:-.045em}
+nav .job{color:var(--blue)}
+@media(max-width:860px){nav{gap:14px}nav a:not(.job,.cta){display:none}}
+@media(max-width:420px){header b{font-size:17px}nav{font-size:15px;gap:12px}nav .cta{padding:8px 13px}}
+.hero{background:var(--deep);color:#fff;padding-bottom:clamp(28px,3vw,44px)}
+.track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline-color:var(--sky);outline-offset:-6px}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(28px,4vw,56px) max(5vw,20px) clamp(24px,3vw,40px);display:grid;align-items:center}
+.slide>.in{width:100%}
+.slide .cond{margin-top:12px;font-size:15px;color:#dbe9f8}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(5vw,20px)}
+.ctrl .in{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.28)}
+.tabs{display:flex;gap:clamp(14px,3vw,36px)}
+.ctrl button{font:inherit;color:#fff;background:none;border:0;cursor:pointer}
+.tabs button{padding:14px 0;min-height:52px;font-weight:600;color:#c9dcf1;border-top:3px solid transparent;margin-top:-2px;white-space:nowrap}
+.tabs button[aria-current=true]{color:#fff;font-weight:700;border-top-color:#fff}
+.arrows{display:flex;gap:8px;padding-top:12px}
+.arrows button{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65);display:grid;place-items:center;padding:0}
+.arrows button:hover:not(:disabled){background:#fff;color:var(--deep)}
+.arrows button:disabled{opacity:.35;cursor:default}
+.ctrl :focus-visible{outline-color:var(--sky)}
+@media(max-width:760px){.arrows{display:none}.ctrl .in{justify-content:center}.tabs{width:100%;justify-content:space-between}.tabs button{font-size:16px}.slide{align-items:start;align-content:start}.slide .in.two{align-items:start}.hero{display:flex;flex-direction:column;padding-bottom:8px}.ctrl{order:-1}.ctrl .in{border-top:0;border-bottom:1px solid rgba(255,255,255,.28)}.tabs button{border-top:0;border-bottom:3px solid transparent;margin:0 0 -2px}.tabs button[aria-current=true]{border-bottom-color:#fff}}
+@media(min-width:761px){.slide{padding-top:28px;padding-bottom:24px}.slide .pic{width:100%;max-width:clamp(400px,calc((100svh - 390px)*1.107),600px);justify-self:center}.hero{padding-bottom:20px}}
+.hero .in.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+h1,.slide h2{font-size:clamp(36px,5.1vw,60px);line-height:1.16;font-weight:700;letter-spacing:-.045em}
 .hero .lead{margin-top:22px;font-size:clamp(17px,1.6vw,20px);line-height:1.65;max-width:25em}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .go a{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:10px;font-weight:700;text-decoration:none}
+.slide h2{text-wrap:wrap}
+.slide h2+p{color:#fff}
 .go a:first-child{background:#fff;color:var(--deep)}
-.go a:last-child{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65)}
-.pic{position:relative;padding-bottom:128px}
+.go a+a{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65)}
+.pic{position:relative}
+.pic:has(.msg){padding-bottom:128px}
 .pic svg{display:block;width:100%;height:auto}
 .msg{position:absolute;left:0;bottom:0;width:min(330px,88%);background:#fff;color:var(--ink);border-radius:16px;padding:20px 22px;box-shadow:0 18px 40px -14px rgba(2,16,36,.6)}
 .msg h3{font-size:18px;color:var(--deep);letter-spacing:-.02em}
@@ -52,13 +76,15 @@ h1{font-size:clamp(36px,5.1vw,60px);line-height:1.16;font-weight:700;letter-spac
 .msg dt{color:var(--soft)}
 .msg q{display:block;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-weight:700;quotes:"“" "”"}
 .pic .small{position:absolute;right:0;bottom:22px;color:#dbe9f8}
-@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.pic{margin:0 -4px;padding-bottom:138px}.pic .small{bottom:auto;top:0}}
+@media(max-width:760px){.hero .in.two{grid-template-columns:minmax(0,1fr)}.pic{margin:0 -4px}.pic:has(.msg){padding-bottom:138px}.pic .small{bottom:auto;top:0}}
 </style>
 <header><div class="in"><b>원미동 방문요양</b>
-<nav aria-label="주요 메뉴"><a href="#match">매칭</a><a href="#cost">비용</a><a href="#apply">등급 신청</a><a href="#family">약속</a><a class="cta" href="#consult">상담 신청</a></nav></div></header>
+<nav aria-label="주요 메뉴"><a href="#match">매칭</a><a href="#cost">비용</a><a href="#apply">등급 신청</a><a href="#family">약속</a><a class="job" href="#staff">요양보호사 지원</a><a class="cta" href="#consult">상담 신청</a></nav></div></header>
 
 <main>
-<section class="hero"><div class="in">
+<section class="hero" aria-label="주요 안내">
+<div class="track" id="track" tabindex="0" role="group" aria-label="옆으로 넘겨보는 안내">
+<div class="slide" role="group" aria-label="4장 중 1번째, 하루 알림"><div class="in two">
 <div>
 <h1>오늘 점심은<br>잘 드셨는지,<br>알려드릴게요</h1>
 <p class="lead">방문이 끝나면 식사와 하루 일과를 가족분께 전해드립니다. 어르신이 허락하신 날에는 사진도 함께 보내드려요.</p>
@@ -101,7 +127,44 @@ h1{font-size:clamp(36px,5.1vw,60px);line-height:1.16;font-weight:700;letter-spac
 <div class="msg"><h3>오늘의 어머님</h3><dl><dt>방문</dt><dd>오전 10시부터 1시까지</dd><dt>점심</dt><dd>된장국에 밥 한 그릇 다 드셨어요</dd><dt>활동</dt><dd>시장 한 바퀴 산책</dd></dl><q>계란말이가 아주 맛있다</q></div>
 <p class="small">알림 예시</p>
 </div>
-</div></section>
+</div></div>
+<div class="slide" role="group" aria-label="4장 중 2번째, 매칭"><div class="in two">
+<div>
+<h2>된장찌개<br>좋아하시면,<br>잘 끓이는 분으로</h2>
+<p class="lead">어르신과 요양보호사의 소개서를 나란히 놓고, 잘 맞는 두&nbsp;분을 찾아 연결합니다.</p>
+<div class="go"><a href="#match">매칭 방법 보기</a></div>
+</div>
+<div class="pic">
+<svg viewBox="0 0 620 560" font-family="Pretendard Variable,Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif" role="img" aria-label="어르신 소개서와 요양보호사 소개서가 나란히 놓여 있고, 된장찌개, 강아지, 옛날 노래 항목이 서로 이어져 있다"><g transform="rotate(0 142 280)"><rect x="18" y="52" width="264" height="470" rx="14" fill="#0a2d56"/><rect x="10" y="38" width="264" height="470" rx="14" fill="#fff"/><circle cx="68" cy="100" r="36" fill="#d9e8f8"/><path d="M43 125q4-18 25-18t25 18a36 36 0 0 1-50 0Z" fill="#b9683a"/><circle cx="68" cy="90" r="17" fill="#c9ced3"/><circle cx="68" cy="95" r="13.5" fill="#f3cda9"/><path d="M54 91q4-10 14-10t14 10q-8-3-14-3t-14 3Z" fill="#c9ced3"/><text x="118" y="109" font-size="26" font-weight="700" fill="#0f3d70">어르신</text><path d="M32 154h220" stroke="#d6e0ec" stroke-width="2"/><g transform="translate(58 212)"><path d="M-22-4h44v6q0 18-22 18T-22 2Z" fill="#6b3a24"/><ellipse cy="-4" rx="22" ry="8" fill="#d79a45"/><rect x="-10" y="-9" width="9" height="7" rx="1.5" fill="#fff8e3"/><rect x="3" y="-6" width="8" height="6" rx="1.5" fill="#fff8e3"/><path d="M-7-19q4-5 0-10M7-19q4-5 0-10" stroke="#9fb2c6" stroke-width="3" fill="none" stroke-linecap="round"/></g><text font-size="24" font-weight="600" fill="#12243a"><tspan x="98" y="206">된장찌개를</tspan><tspan x="98" y="238">좋아하세요</tspan></text><g transform="translate(58 320)"><path d="M-17-14q-10 2-9 18 1 8 8 6ZM17-14q10 2 9 18-1 8-8 6Z" fill="#97602f"/><circle r="19" fill="#e2ad6c"/><ellipse cy="8" rx="10" ry="8" fill="#fff3df"/><circle cx="-7" cy="-3" r="2.6" fill="#241a15"/><circle cx="7" cy="-3" r="2.6" fill="#241a15"/><ellipse cy="4" rx="4" ry="3" fill="#241a15"/></g><text font-size="24" font-weight="600" fill="#12243a"><tspan x="98" y="314">강아지와</tspan><tspan x="98" y="346">함께 사세요</tspan></text><g transform="translate(58 428)" fill="#1f6fd1"><ellipse cx="-10" cy="14" rx="8" ry="6"/><ellipse cx="13" cy="9" rx="8" ry="6"/><path d="M-6-16l27-6v31h-4v-20l-19 4v21h-4Z"/></g><text font-size="24" font-weight="600" fill="#12243a"><tspan x="98" y="422">옛날 노래를</tspan><tspan x="98" y="454">즐겨 들으세요</tspan></text></g><g transform="rotate(0 478 280)"><rect x="354" y="52" width="264" height="470" rx="14" fill="#0a2d56"/><rect x="346" y="38" width="264" height="470" rx="14" fill="#fff"/><circle cx="404" cy="100" r="36" fill="#d9e8f8"/><path d="M379 125q4-18 25-18t25 18a36 36 0 0 1-50 0Z" fill="#1f6fd1"/><circle cx="404" cy="90" r="17" fill="#3a2a22"/><circle cx="404" cy="95" r="13.5" fill="#f3cda9"/><path d="M390 91q4-10 14-10t14 10q-8-3-14-3t-14 3Z" fill="#3a2a22"/><text x="454" y="109" font-size="26" font-weight="700" fill="#0f3d70">요양보호사</text><path d="M368 154h220" stroke="#d6e0ec" stroke-width="2"/><g transform="translate(394 212)"><path d="M-22-4h44v6q0 18-22 18T-22 2Z" fill="#6b3a24"/><ellipse cy="-4" rx="22" ry="8" fill="#d79a45"/><rect x="-10" y="-9" width="9" height="7" rx="1.5" fill="#fff8e3"/><rect x="3" y="-6" width="8" height="6" rx="1.5" fill="#fff8e3"/><path d="M-7-19q4-5 0-10M7-19q4-5 0-10" stroke="#9fb2c6" stroke-width="3" fill="none" stroke-linecap="round"/></g><text font-size="24" font-weight="600" fill="#12243a"><tspan x="434" y="206">찌개 요리에</tspan><tspan x="434" y="238">자신 있어요</tspan></text><g transform="translate(394 320)"><path d="M-17-14q-10 2-9 18 1 8 8 6ZM17-14q10 2 9 18-1 8-8 6Z" fill="#97602f"/><circle r="19" fill="#e2ad6c"/><ellipse cy="8" rx="10" ry="8" fill="#fff3df"/><circle cx="-7" cy="-3" r="2.6" fill="#241a15"/><circle cx="7" cy="-3" r="2.6" fill="#241a15"/><ellipse cy="4" rx="4" ry="3" fill="#241a15"/></g><text font-size="24" font-weight="600" fill="#12243a"><tspan x="434" y="314">강아지를</tspan><tspan x="434" y="346">좋아해요</tspan></text><g transform="translate(394 428)" fill="#1f6fd1"><ellipse cx="-10" cy="14" rx="8" ry="6"/><ellipse cx="13" cy="9" rx="8" ry="6"/><path d="M-6-16l27-6v31h-4v-20l-19 4v21h-4Z"/></g><text font-size="24" font-weight="600" fill="#12243a"><tspan x="434" y="422">같이 노래</tspan><tspan x="434" y="454">불러요</tspan></text></g><path d="M274 212H346" stroke="#1f6fd1" stroke-width="5"/><circle cx="274" cy="212" r="10" fill="#1f6fd1" stroke="#fff" stroke-width="3"/><circle cx="346" cy="212" r="10" fill="#1f6fd1" stroke="#fff" stroke-width="3"/><path d="M274 320H346" stroke="#1f6fd1" stroke-width="5"/><circle cx="274" cy="320" r="10" fill="#1f6fd1" stroke="#fff" stroke-width="3"/><circle cx="346" cy="320" r="10" fill="#1f6fd1" stroke="#fff" stroke-width="3"/><path d="M274 428H346" stroke="#1f6fd1" stroke-width="5"/><circle cx="274" cy="428" r="10" fill="#1f6fd1" stroke="#fff" stroke-width="3"/><circle cx="346" cy="428" r="10" fill="#1f6fd1" stroke="#fff" stroke-width="3"/></svg>
+</div>
+</div></div>
+<div class="slide" role="group" aria-label="4장 중 3번째, 비용"><div class="in two">
+<div>
+<h2>한 달 20번<br>오셔도,<br>17만 원대</h2>
+<p class="lead">나머지는 국민건강보험공단이 부담합니다. 우리 집은 얼마인지 바로 계산해 보세요.</p>
+<p class="cond">3등급, 하루 3시간, 본인부담 15%일 때 2027년 예상 금액</p>
+<div class="go"><a href="#cost">비용 계산하기</a></div>
+</div>
+<div class="pic">
+<svg viewBox="0 0 620 560" font-family="Pretendard Variable,Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif" role="img" aria-label="한 달 이용 영수증 예시. 전체 1,183,800원 가운데 공단이 1,006,230원, 본인이 177,570원을 낸다"><path d="M130 24H490V500l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14Z" transform="translate(12 16)" fill="#0a2d56"/><path d="M130 24H490V500l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14l-15 14l-15 -14Z" fill="#fff"/><text x="160" y="82" font-size="30" font-weight="700" fill="#0f3d70">한 달 방문요양</text><text x="160" y="128" font-size="24" font-weight="500" fill="#52647a">1회 3시간</text><text x="460" y="128" text-anchor="end" font-size="24" font-weight="600" fill="#12243a">59,190원</text><text x="160" y="166" font-size="24" font-weight="500" fill="#52647a">방문 횟수</text><text x="460" y="166" text-anchor="end" font-size="24" font-weight="600" fill="#12243a">20회</text><path d="M160 192H460" stroke="#b4c5d8" stroke-width="2" stroke-dasharray="7 7"/><text x="160" y="234" font-size="24" font-weight="500" fill="#52647a">전체 비용</text><text x="460" y="234" text-anchor="end" font-size="24" font-weight="700" fill="#12243a">1,183,800원</text><rect x="160" y="258" width="300" height="30" rx="8" fill="#9ccbff"/><path d="M415 258h37a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8h-37Z" fill="#1f6fd1"/><text x="160" y="328" font-size="24" font-weight="500" fill="#52647a"><tspan fill="#1f6fd1">공단 부담</tspan></text><text x="460" y="328" text-anchor="end" font-size="24" font-weight="600" fill="#12243a">1,006,230원</text><path d="M160 354H460" stroke="#b4c5d8" stroke-width="2" stroke-dasharray="7 7"/><text x="160" y="400" font-size="26" font-weight="700" fill="#0f3d70">내가 낼 돈</text><text x="460" y="462" text-anchor="end" font-size="56" font-weight="700" letter-spacing="-2" fill="#0f3d70">177,570원</text></svg>
+</div>
+</div></div>
+<div class="slide" role="group" aria-label="4장 중 4번째, 등급 신청"><div class="in two">
+<div>
+<h2>등급이<br>없으셔도,<br>처음부터 같이</h2>
+<p class="lead">신청이 처음이셔도 괜찮아요. 하시면서 어려운 부분은 저희가 도와드리겠습니다.</p>
+<div class="go"><a href="#apply">신청 순서 보기</a></div>
+</div>
+<div class="pic">
+<svg viewBox="0 0 620 560" font-family="Pretendard Variable,Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif" role="img" aria-label="원미동 골목길을 따라 신청, 방문조사, 의사소견서, 등급 결정이 차례로 이어지는 그림"><defs><clipPath id="town"><circle cx="310" cy="280" r="262"/></clipPath></defs><ellipse cx="324" cy="296" rx="266" ry="260" fill="#0a2d56"/><g clip-path="url(#town)"><rect width="620" height="560" fill="#b9d6ae"/><path d="M150 560C150 470 210 450 320 436S500 392 474 326 250 292 176 256 150 164 260 146 420 128 440 0" fill="none" stroke="#9dbf93" stroke-width="82"/><path d="M150 560C150 470 210 450 320 436S500 392 474 326 250 292 176 256 150 164 260 146 420 128 440 0" fill="none" stroke="#f4ead7" stroke-width="68"/><path d="M150 560C150 470 210 450 320 436S500 392 474 326 250 292 176 256 150 164 260 146 420 128 440 0" fill="none" stroke="#d9c7a5" stroke-width="4" stroke-dasharray="14 14"/><g transform="translate(262 44)"><ellipse cx="54.0" cy="58" rx="58.0" ry="8" fill="#8fb48c"/><rect width="92" height="58" fill="#f6e3c8"/><path d="M-10 4L10-28H82L102 4Z" fill="#b9562f"/><path d="M2-9H90" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><rect x="62" y="22" width="20" height="36" rx="2" fill="#6b3a24"/><rect x="12" y="16" width="24" height="22" rx="2" fill="#cfe5fb" stroke="#fff" stroke-width="3"/></g><g transform="translate(478 96)"><ellipse cx="50.0" cy="60" rx="54.0" ry="8" fill="#8fb48c"/><rect width="84" height="60" fill="#e9eef3"/><path d="M-10 4L10-28H74L94 4Z" fill="#3c6ea5"/><path d="M2-9H82" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><rect x="54" y="24" width="20" height="36" rx="2" fill="#6b3a24"/><rect x="12" y="16" width="24" height="22" rx="2" fill="#cfe5fb" stroke="#fff" stroke-width="3"/></g><g transform="translate(66 150)"><ellipse cx="38.0" cy="60" rx="42.0" ry="8" fill="#8fb48c"/><rect width="60" height="60" fill="#f6e3c8"/><path d="M-10 4L10-28H50L70 4Z" fill="#7f3a20"/><path d="M2-9H58" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><rect x="30" y="24" width="20" height="36" rx="2" fill="#6b3a24"/><rect x="12" y="16" width="24" height="22" rx="2" fill="#cfe5fb" stroke="#fff" stroke-width="3"/></g><g transform="translate(300 196)"><ellipse cx="58.0" cy="62" rx="62.0" ry="8" fill="#8fb48c"/><rect width="100" height="62" fill="#d98b62"/><path d="M-10 4L10-28H90L110 4Z" fill="#7f3a20"/><path d="M2-9H98" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><rect x="70" y="26" width="20" height="36" rx="2" fill="#6b3a24"/><rect x="12" y="16" width="24" height="22" rx="2" fill="#cfe5fb" stroke="#fff" stroke-width="3"/></g><g transform="translate(498 214)"><ellipse cx="48.0" cy="58" rx="52.0" ry="8" fill="#8fb48c"/><rect width="80" height="58" fill="#f6e3c8"/><path d="M-10 4L10-28H70L90 4Z" fill="#b9562f"/><path d="M2-9H78" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><rect x="50" y="22" width="20" height="36" rx="2" fill="#6b3a24"/><rect x="12" y="16" width="24" height="22" rx="2" fill="#cfe5fb" stroke="#fff" stroke-width="3"/></g><g transform="translate(96 336)"><ellipse cx="58.0" cy="64" rx="62.0" ry="8" fill="#8fb48c"/><rect width="100" height="64" fill="#e9eef3"/><path d="M-10 4L10-28H90L110 4Z" fill="#3c6ea5"/><path d="M2-9H98" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><rect x="70" y="28" width="20" height="36" rx="2" fill="#6b3a24"/><rect x="12" y="16" width="24" height="22" rx="2" fill="#cfe5fb" stroke="#fff" stroke-width="3"/></g><g transform="translate(292 336)"><ellipse cx="54.0" cy="58" rx="58.0" ry="8" fill="#8fb48c"/><rect width="92" height="58" fill="#f6e3c8"/><path d="M-10 4L10-28H82L102 4Z" fill="#b9562f"/><path d="M2-9H90" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><rect x="62" y="22" width="20" height="36" rx="2" fill="#6b3a24"/><rect x="12" y="16" width="24" height="22" rx="2" fill="#cfe5fb" stroke="#fff" stroke-width="3"/></g><g transform="translate(380 470)"><ellipse cx="56.0" cy="60" rx="60.0" ry="8" fill="#8fb48c"/><rect width="96" height="60" fill="#d98b62"/><path d="M-10 4L10-28H86L106 4Z" fill="#7f3a20"/><path d="M2-9H94" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><rect x="66" y="24" width="20" height="36" rx="2" fill="#6b3a24"/><rect x="12" y="16" width="24" height="22" rx="2" fill="#cfe5fb" stroke="#fff" stroke-width="3"/></g><g transform="translate(208 64)"><rect x="-4" y="0" width="8" height="22" fill="#7f5534"/><circle cy="-12" r="22" fill="#4d8a4d"/><circle cx="-7" cy="-18" r="9" fill="#6aa64c"/></g><g transform="translate(446 214)"><rect x="-4" y="0" width="8" height="22" fill="#7f5534"/><circle cy="-12" r="22" fill="#4d8a4d"/><circle cx="-7" cy="-18" r="9" fill="#6aa64c"/></g><g transform="translate(236 356)"><rect x="-4" y="0" width="8" height="22" fill="#7f5534"/><circle cy="-12" r="22" fill="#4d8a4d"/><circle cx="-7" cy="-18" r="9" fill="#6aa64c"/></g><g transform="translate(520 440)"><rect x="-4" y="0" width="8" height="22" fill="#7f5534"/><circle cy="-12" r="22" fill="#4d8a4d"/><circle cx="-7" cy="-18" r="9" fill="#6aa64c"/></g><g transform="translate(256 520)"><rect x="-4" y="0" width="8" height="22" fill="#7f5534"/><circle cy="-12" r="22" fill="#4d8a4d"/><circle cx="-7" cy="-18" r="9" fill="#6aa64c"/></g><g transform="translate(150 92)"><rect x="-4" y="0" width="8" height="22" fill="#7f5534"/><circle cy="-12" r="22" fill="#4d8a4d"/><circle cx="-7" cy="-18" r="9" fill="#6aa64c"/></g></g><circle cx="172" cy="478" r="23" fill="#1f6fd1" stroke="#fff" stroke-width="5"/><text x="172" y="487" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">1</text><rect x="204" y="454" width="166" height="48" rx="10" fill="#fff"/><text x="287.0" y="487" text-anchor="middle" font-size="25" font-weight="700" fill="#0f3d70">공단에 신청</text><circle cx="470" cy="364" r="23" fill="#1f6fd1" stroke="#fff" stroke-width="5"/><text x="470" y="373" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">2</text><rect x="304" y="340" width="134" height="48" rx="10" fill="#fff"/><text x="371.0" y="373" text-anchor="middle" font-size="25" font-weight="700" fill="#0f3d70">방문조사</text><circle cx="190" cy="262" r="23" fill="#1f6fd1" stroke="#fff" stroke-width="5"/><text x="190" y="271" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">3</text><rect x="222" y="238" width="159" height="48" rx="10" fill="#fff"/><text x="301.5" y="271" text-anchor="middle" font-size="25" font-weight="700" fill="#0f3d70">의사소견서</text><circle cx="412" cy="110" r="23" fill="#0f3d70" stroke="#fff" stroke-width="5"/><text x="412" y="119" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">4</text><rect x="444" y="86" width="141" height="48" rx="10" fill="#fff"/><text x="514.5" y="119" text-anchor="middle" font-size="25" font-weight="700" fill="#0f3d70">등급 결정</text></svg>
+</div>
+</div></div>
+</div>
+<div class="ctrl"><div class="in">
+<div class="tabs" id="tabs"><button type="button" aria-current="true">하루 알림</button><button type="button">매칭</button><button type="button">비용</button><button type="button">등급 신청</button></div>
+<div class="arrows"><button type="button" id="prev" aria-label="이전 안내" disabled><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="next" aria-label="다음 안내"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</div></div>
+</section>
 
 <style>
 .pair{margin-top:44px;border-top:2px solid var(--deep)}
@@ -249,6 +312,19 @@ const draw=()=>{
 $('f').addEventListener('input',draw);$('f').addEventListener('change',draw);
 $('f').addEventListener('submit',e=>e.preventDefault());
 draw();
+// 첫 화면 넘기기 (자동으로는 넘어가지 않음)
+const track=$('track'),tabs=[...$('tabs').children];
+let now=0;
+const go=i=>track.scrollTo({left:i*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const mark=()=>{
+  now=Math.round(track.scrollLeft/track.clientWidth);
+  tabs.forEach((b,i)=>b.setAttribute('aria-current',i===now));
+  $('prev').disabled=now===0;$('next').disabled=now===tabs.length-1;
+};
+tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+$('prev').addEventListener('click',()=>go(now-1));$('next').addEventListener('click',()=>go(now+1));
+track.addEventListener('scroll',mark,{passive:true});
+addEventListener('resize',()=>{track.scrollLeft=now*track.clientWidth});
 // 구글폼 주소. 비어 있으면 준비 중 안내가 나옵니다
 const FORMS={
   care:'https://docs.google.com/forms/d/e/1FAIpQLSfZGeFk2dQIb11pDVhPkqqL-WqJinSzYQ5gUMXbcgZ5yrYExw/viewform',
